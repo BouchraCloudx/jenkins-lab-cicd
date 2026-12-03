@@ -81,6 +81,14 @@ pipeline {
             }
         }
 
+        stage('Runner-job') {
+            agent { label 'ubuntu' }
+            steps {
+                echo "Cette tâche s'exécute sur le runner self-hosted"
+                sh 'hostname && whoami && pwd'
+            }
+        }
+
         stage('Deploy') {
             when {
                 anyOf {
