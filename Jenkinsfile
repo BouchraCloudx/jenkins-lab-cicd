@@ -50,7 +50,7 @@ pipeline {
             parallel {
                 stage('Python 3.10') {
                     agent {
-                        docker { image 'python:3.10'; reuseNode true }
+                        docker { image 'python:3.10-slim'; reuseNode true }
                     }
                     steps {
                         sh 'python -m venv /tmp/venv'
@@ -60,7 +60,7 @@ pipeline {
                 }
                 stage('Python 3.11') {
                     agent {
-                        docker { image 'python:3.11'; reuseNode true }
+                        docker { image 'python:3.11-slim'; reuseNode true }
                     }
                     steps {
                         sh 'python -m venv /tmp/venv'
@@ -70,7 +70,7 @@ pipeline {
                 }
                 stage('Python 3.12') {
                     agent {
-                        docker { image 'python:3.12'; reuseNode true }
+                        docker { image 'python:3.12-slim'; reuseNode true }
                     }
                     steps {
                         sh 'python -m venv /tmp/venv'
