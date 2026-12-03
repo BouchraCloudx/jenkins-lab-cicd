@@ -46,6 +46,41 @@ pipeline {
             }
         }
 
+        stage('Test Matrix') {
+            parallel {
+                stage('Python 3.10') {
+                    agent {
+                        docker { image 'python:3.10'; reuseNode true }
+                    }
+                    steps {
+                        sh 'python -m venv /tmp/venv'
+                        sh '/tmp/venv/bin/pip install -r requirements.txt'
+                        sh '/tmp/venv/bin/pytest test_app.py -q -p no:cacheprovider'
+                    }
+                }
+                stage('Python 3.11') {
+                    agent {
+                        docker { image 'python:3.11'; reuseNode true }
+                    }
+                    steps {
+                        sh 'python -m venv /tmp/venv'
+                        sh '/tmp/venv/bin/pip install -r requirements.txt'
+                        sh '/tmp/venv/bin/pytest test_app.py -q -p no:cacheprovider'
+                    }
+                }
+                stage('Python 3.12') {
+                    agent {
+                        docker { image 'python:3.12'; reuseNode true }
+                    }
+                    steps {
+                        sh 'python -m venv /tmp/venv'
+                        sh '/tmp/venv/bin/pip install -r requirements.txt'
+                        sh '/tmp/venv/bin/pytest test_app.py -q -p no:cacheprovider'
+                    }
+                }
+            }
+        }
+
         stage('Deploy') {
             when {
                 anyOf {
